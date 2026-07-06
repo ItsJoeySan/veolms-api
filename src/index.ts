@@ -2,8 +2,13 @@ import express from "express";
 
 const app = express();
 
+
 app.get("/", (req, res) => {
-  res.send("Hello, World!");
+  res.json({message: "Hello, World!"});
+});
+
+app.get("/health", (req, res) => {
+  res.json({ status: "ok" });
 });
 
 const PORT = process.env.PORT || 3100;
