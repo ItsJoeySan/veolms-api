@@ -36,7 +36,6 @@ jobs:
           push: true
           tags: |
             ${{ steps.meta.outputs.tags }}
-            ghcr.io/${{ steps.meta.outputs.version }}
             
       - name: connect_to_server
         uses: appleboy/ssh-action@v1.2.5
