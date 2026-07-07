@@ -1,0 +1,41 @@
+# Version control
+.git
+.github
+.gitignore
+
+# Large dependencies (install these inside the container instead)
+node_modules/
+bower_components/
+
+# Build outputs and artifacts
+dist/
+build/
+out/
+*.exe
+*.dll
+*.so
+
+# Environment secrets and local configurations
+.env
+.env.local
+*.pem
+*.key
+id_rsa
+
+# IDE configurations and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs and diagnostics
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Docker files (Optional, prevents copying the Dockerfile into itself)
+Dockerfile
+docker-compose.yml
+Dockerfile*
+.dockerignore

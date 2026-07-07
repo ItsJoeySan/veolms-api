@@ -5,17 +5,36 @@ on: workflow_dispatch
 jobs: 
   deploy: 
     runs-on: ubuntu-latest
+    permissions:
+      contents: read    # Allows the workflow to check out your repository code
+      packages: write    # Grants permission to upload the image to GHCR
+
     steps:
+        # Download my code into the runner (github own vps) environment
       - name: Checkout code
         uses: actions/checkout@v6
 
+      - name: Login to GitHub Container Registry
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+     # Step 3: Build the Docker image and push it to GHCR
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository }}:${{ github.sha }}
+            
       - name: connect_to_server
         uses: appleboy/ssh-action@v1.2.5
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USERNAME }}
           key: ${{ secrets.VPS_SSH_KEY }}
-          script: |
-            whoami
-            ls -a
         
+      

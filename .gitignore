@@ -40,3 +40,7 @@ dist/
 Thumbs.db
 ehthumbs.db
 Desktop.ini
+
+deploy/
+compose/
+nginx/
