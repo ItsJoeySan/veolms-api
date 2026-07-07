@@ -21,6 +21,13 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Extract metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository }}
+          tags: type=raw,value=latest
+
      # Step 3: Build the Docker image and push it to GHCR
       - name: Build and push Docker image
         uses: docker/build-push-action@v7
@@ -28,7 +35,8 @@ jobs:
           context: .
           push: true
           tags: |
-            ghcr.io/${{ github.repository }}:${{ github.sha }}
+            ${{ steps.meta.outputs.tags }}
+            ghcr.io/${{ steps.meta.outputs.version }}
             
       - name: connect_to_server
         uses: appleboy/ssh-action@v1.2.5
